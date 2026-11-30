@@ -13,7 +13,7 @@ import { normalizar } from './util.js';
 import { bancoPorNombre } from '../supabase/functions/recibir-compra/bancos.js';
 import { claveExacta } from './comercios.js';
 
-export const REVISADO = '2026-11-01';
+export const REVISADO = '2026-11-30';
 
 export const TARJETAS = [
   { id: 'santander', nombre: 'Santander', detalle: 'Tarjetas de crédito y débito Santander' },
@@ -46,11 +46,15 @@ const LIDER = 'https://www.liderbci.cl/descuentos';
 
 export const BENEFICIOS = [
   // ── Santander ──
-  { tarjeta: 'santander', comercio: 'Santa Brasa', rubro: 'restaurante', descuento: '50%', dias: [2], tope: 50000, hasta: '2026-11-30', fuente: SANTANDER + 'santa-brasa-3' },
-  { tarjeta: 'santander', comercio: 'Petrizzio', rubro: 'restaurante', descuento: '25%', dias: [1, 2, 3, 6, 7], hasta: '2026-11-30', nota: 'Compras online.', fuente: SANTANDER + 'petrizzio' },
-  { tarjeta: 'santander', comercio: 'Farmacias Knop', rubro: 'farmacia', descuento: '25%', dias: [2, 4], hasta: '2026-11-30', fuente: SANTANDER + 'farmacias-knop-2' },
-  { tarjeta: 'santander', comercio: 'PedidosYa Market', rubro: 'delivery', descuento: '30%', dias: [], tope: 10000, hasta: '2026-11-30', fuente: SANTANDER + 'pedidosya-market' },
-  { tarjeta: 'santander', comercio: 'SuperZoo', rubro: 'mascotas', descuento: '20%', dias: [1], hasta: '2026-11-30', fuente: SANTANDER + 'superzoo-2' },
+  { tarjeta: 'santander', comercio: 'Santa Brasa', rubro: 'restaurante', descuento: '50%', dias: [2], tope: 50000, hasta: '2026-11-30', nota: 'Solo con tarjetas de crédito Santander American Express.', fuente: SANTANDER + 'santa-brasa-3' },
+  { tarjeta: 'santander', comercio: 'Petrizzio', rubro: 'restaurante', descuento: '25%', dias: [1, 2, 3, 6, 7], hasta: '2026-12-31', nota: 'Compras online.', fuente: SANTANDER + 'petrizzio' },
+  { tarjeta: 'santander', comercio: 'Farmacias Knop', rubro: 'farmacia', descuento: '25%', dias: [2, 4], hasta: '2026-12-31', nota: 'En productos PharmaKnop y Knop Laboratorios.', fuente: SANTANDER + 'farmacias-knop-2' },
+  { tarjeta: 'santander', comercio: 'PedidosYa Market', rubro: 'delivery', descuento: '40%', dias: [2], tope: 10000, hasta: '2026-12-31', nota: 'Solo con crédito, online. Un cupón por usuario al mes.', fuente: SANTANDER + 'pedidosya-market' },
+  { tarjeta: 'santander', comercio: 'SuperZoo', rubro: 'mascotas', descuento: '20%', dias: [1], hasta: '2026-12-31', fuente: SANTANDER + 'superzoo-2' },
+  { tarjeta: 'santander', comercio: 'Petco', rubro: 'mascotas', descuento: 'hasta 30%', dias: [1, 2, 3, 4], hasta: '2026-12-31', nota: '30% en grooming y 25% en tiendas físicas Patio Andino.', fuente: SANTANDER + 'petco' },
+  { tarjeta: 'santander', comercio: 'Puppies & Kittens', rubro: 'mascotas', descuento: 'hasta 20%', dias: [1, 3], hasta: '2026-12-31', nota: 'En pyk.cl y en tiendas.', fuente: SANTANDER + 'puppies-kittens-2' },
+  { tarjeta: 'santander', comercio: 'Club de Perros y Gatos', rubro: 'mascotas', descuento: '15%', dias: [3], hasta: '2026-12-31', nota: 'En toda la tienda, solo en locales.', fuente: SANTANDER + 'club-de-perros-y-gatos-3' },
+  { tarjeta: 'santander', comercio: 'Farmex', rubro: 'farmacia', descuento: '15%', dias: [], hasta: '2026-12-31', nota: 'En tiendas físicas y en farmex.cl.', fuente: SANTANDER + 'farmex' },
 
   // ── Banco de Chile ──
   { tarjeta: 'banco-de-chile', comercio: 'Domino’s Pizza', rubro: 'comida-rapida', descuento: '40%', dias: [2], hasta: '2026-12-31', fuente: CHILE + 'dominos-pizza' },
@@ -62,11 +66,15 @@ export const BENEFICIOS = [
   { tarjeta: 'banco-de-chile', comercio: 'Wendy’s', rubro: 'comida-rapida', descuento: '30%', dias: [1], hasta: '2026-12-31', fuente: CHILE + 'wendy-dto' },
   { tarjeta: 'banco-de-chile', comercio: 'China Wok', rubro: 'comida-rapida', descuento: '30%', dias: [5], hasta: '2026-12-31', fuente: CHILE + 'china-wok' },
   { tarjeta: 'banco-de-chile', comercio: 'Dunkin’', rubro: 'cafe', descuento: '30%', dias: [1, 3], hasta: '2026-12-31', fuente: CHILE + 'dunkin-dto' },
+  { tarjeta: 'banco-de-chile', comercio: 'Barrio Chick’en', rubro: 'comida-rapida', descuento: '40%', dias: [5], hasta: '2026-12-31', fuente: CHILE + 'barrio-chicken' },
+  { tarjeta: 'banco-de-chile', comercio: 'Jimmy John’s', rubro: 'comida-rapida', descuento: '30%', dias: [1, 7], hasta: '2026-12-31', fuente: CHILE + 'jimmy-johns' },
+  { tarjeta: 'banco-de-chile', comercio: 'Carl’s Jr.', rubro: 'comida-rapida', descuento: '20%', dias: [3], hasta: '2027-03-31', fuente: CHILE + 'carls-jr' },
+  { tarjeta: 'banco-de-chile', comercio: 'Pollo Rey', rubro: 'comida-rapida', descuento: '20%', dias: [1, 2, 3, 4], hasta: '2026-12-31', nota: 'Solo en delivery.', fuente: CHILE + 'pollo-rey' },
   { tarjeta: 'banco-de-chile', comercio: 'Starbucks', rubro: 'cafe', descuento: '30%', dias: [5], hasta: '2026-12-31', fuente: CHILE + 'starbucks' },
   { tarjeta: 'banco-de-chile', comercio: 'Petrizzio', rubro: 'restaurante', descuento: '30%', dias: [4, 5], hasta: '2027-06-30', fuente: CHILE + 'petrizzio' },
-  { tarjeta: 'banco-de-chile', comercio: 'Farmacias Cruz Verde', rubro: 'farmacia', descuento: 'hasta 40%', dias: [1], hasta: '2027-02-15', fuente: CHILE + 'farmacias-cruz-verde' },
+  { tarjeta: 'banco-de-chile', comercio: 'Farmacias Cruz Verde', rubro: 'farmacia', descuento: '25%', dias: [1], hasta: '2027-02-15', nota: 'En medicamentos y vitaminas, comprando con el Club Cruz Verde.', fuente: CHILE + 'farmacias-cruz-verde' },
   { tarjeta: 'banco-de-chile', comercio: 'Farmacias Knop', rubro: 'farmacia', descuento: '20%', dias: [], hasta: '2027-08-31', fuente: CHILE + 'farmacias-knop' },
-  { tarjeta: 'banco-de-chile', comercio: 'Cinépolis', rubro: 'cine', descuento: 'hasta 25%', dias: [], hasta: '2026-12-31', nota: 'En entradas.', fuente: CHILE + 'cinepolis' },
+  { tarjeta: 'banco-de-chile', comercio: 'Cinépolis', rubro: 'cine', descuento: '39% a 45%', dias: [], hasta: '2026-12-31', nota: 'En entradas, canjeando con Dólares-Premio en el portal de Banco de Chile.', fuente: CHILE + 'cinepolis' },
 
   // ── Bci ──
   { tarjeta: 'bci', comercio: 'Starbucks', rubro: 'cafe', descuento: '30%', dias: [1], hasta: '2026-12-31', fuente: BCI + 'tu-cafe-favorito-y-el-momento-perfecto-para-recargar-tu-dia.-8nywci7' },
@@ -86,11 +94,15 @@ export const BENEFICIOS = [
   { tarjeta: 'bancoestado', comercio: 'Juan Maestro', rubro: 'comida-rapida', descuento: '30%', dias: [2], tope: 16000, hasta: '2026-12-31', fuente: ESTADO + 'juan-maestro---beneficios-bancoestado.html' },
   { tarjeta: 'bancoestado', comercio: 'Just Burger', rubro: 'comida-rapida', descuento: '40%', dias: [2], tope: 10000, hasta: '2026-12-31', nota: 'Solo con crédito Visa BancoEstado.', fuente: 'https://www.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/un-mes-de-sabores---bancoestado-personas.html#just-burger' },
   { tarjeta: 'bancoestado', comercio: 'Just Burger', rubro: 'comida-rapida', descuento: '50%', dias: [], tope: 10000, hasta: '2026-11-30', nota: 'Compras online, solo con crédito Visa BancoEstado.', fuente: 'https://www.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/un-mes-de-sabores---bancoestado-personas.html#just-burger-online' },
-  { tarjeta: 'bancoestado', comercio: 'SuperZoo', rubro: 'mascotas', descuento: '20%', dias: [3], hasta: '2026-12-31', fuente: ESTADO + 'superzoo---beneficios-bancoestado.html' },
+  { tarjeta: 'bancoestado', comercio: 'SuperZoo', rubro: 'mascotas', descuento: '$10.000', dias: [], hasta: '2026-12-31', nota: 'En compras desde $30.000, en tiendas y en superzoo.cl.', fuente: ESTADO + 'superzoo---beneficios-bancoestado.html' },
   { tarjeta: 'bancoestado', comercio: 'Domino’s Pizza', rubro: 'comida-rapida', descuento: '40%', dias: [4], hasta: '2026-12-31', fuente: ESTADO + 'domino-s-pizza---beneficios-bancoestado.html' },
   { tarjeta: 'bancoestado', comercio: 'Burger King', rubro: 'comida-rapida', descuento: '40%', dias: [7], hasta: '2026-11-29', fuente: ESTADO + 'burger-king---beneficios-bancoestado.html' },
   { tarjeta: 'bancoestado', comercio: 'Papa John’s', rubro: 'comida-rapida', descuento: '25%', dias: [7], hasta: '2026-12-27', nota: 'Solo con crédito Mastercard BancoEstado.', fuente: ESTADO + 'papa-john-s---beneficios-bancoestado.html' },
-  { tarjeta: 'bancoestado', comercio: 'PedidosYa', rubro: 'delivery', descuento: '30%', dias: [], hasta: null, nota: 'En la app. Con CuentaRUT, solo en PedidosYa Market.', fuente: ESTADO + 'pedidosya.html' },
+  { tarjeta: 'bancoestado', comercio: 'Barrio Chick’en', rubro: 'comida-rapida', descuento: '30%', dias: [2], hasta: '2026-12-31', fuente: ESTADO + 'barrio-chicken---beneficios-bancoestado.html' },
+  { tarjeta: 'bancoestado', comercio: 'Pollo Stop', rubro: 'comida-rapida', descuento: '30%', dias: [2], hasta: '2026-12-31', fuente: ESTADO + 'pollo-stop---beneficios-bancoestado.html' },
+  { tarjeta: 'bancoestado', comercio: 'Carl’s Jr.', rubro: 'comida-rapida', descuento: '40%', dias: [2], hasta: '2026-12-31', fuente: 'https://www.bancoestado.cl/content/bancoestado-public/cl/es/home/home/todosuma---bancoestado-personas/un-mes-de-sabores---bancoestado-personas.html#carls-jr' },
+  { tarjeta: 'bancoestado', comercio: 'Rappi', rubro: 'delivery', descuento: '$5.000', dias: [1, 3, 5], hasta: '2026-12-31', nota: 'Solo con crédito Visa BancoEstado.', fuente: ESTADO + 'rappi---beneficios-bancoestado.html' },
+  { tarjeta: 'bancoestado', comercio: 'PedidosYa', rubro: 'delivery', descuento: '30%', dias: [], hasta: '2026-11-30', nota: 'En la app. Con CuentaRUT, solo en PedidosYa Market.', fuente: ESTADO + 'pedidosya.html' },
 
   // ── Scotiabank ──
   { tarjeta: 'scotiabank', comercio: 'Copec', rubro: 'bencina', descuento: 'hasta $100 por litro', dias: [3], hasta: '2026-11-30', nota: 'Solo con crédito, pagando con la App Copec.', fuente: 'https://www.scotiarewards.cl/scclubfront/categoria/mundos/descuentos?beneficio=APPCOPECAON25' },
@@ -107,6 +119,7 @@ export const BENEFICIOS = [
   { tarjeta: 'ripley', comercio: 'Just Burger', rubro: 'comida-rapida', descuento: '40%', dias: [1], hasta: '2026-11-30', fuente: RIPLEY },
   { tarjeta: 'ripley', comercio: 'Aramco', rubro: 'bencina', descuento: '$100 por litro', dias: [3], hasta: '2026-11-30', nota: 'Hasta $150 para clientes Gold. Tope de $8.000 al mes.', fuente: RIPLEY },
   { tarjeta: 'ripley', comercio: 'Mamut', rubro: 'restaurante', descuento: '40%', dias: [4], tope: 15000, hasta: '2026-11-30', fuente: RIPLEY },
+  { tarjeta: 'ripley', comercio: 'Tavelli', rubro: 'restaurante', descuento: '40%', dias: [4, 5], hasta: '2026-12-31', nota: 'Solo en la web; no incluye despacho ni propinas.', fuente: RIPLEY },
   { tarjeta: 'ripley', comercio: 'Papa John’s', rubro: 'comida-rapida', descuento: '40%', dias: [4], hasta: '2026-11-30', fuente: RIPLEY },
   { tarjeta: 'ripley', comercio: 'Cinépolis', rubro: 'cine', descuento: '2x1', dias: [5], hasta: '2026-11-30', nota: 'En entradas 2D y 3D.', fuente: RIPLEY },
   { tarjeta: 'ripley', comercio: 'SuperZoo', rubro: 'mascotas', descuento: '20%', dias: [6], hasta: '2026-11-30', nota: 'Solo en la primera compra web.', fuente: RIPLEY },
@@ -130,7 +143,7 @@ export const BENEFICIOS = [
   { tarjeta: 'lider-bci', comercio: 'Just Burger', rubro: 'comida-rapida', descuento: '40%', dias: [4], tope: 10000, hasta: '2026-11-30', fuente: LIDER + '/just-burger' },
   { tarjeta: 'lider-bci', comercio: 'Cinépolis', rubro: 'cine', descuento: '50%', dias: [4, 5, 6, 7], hasta: '2026-11-30', nota: 'En entradas 2D, 2 cupones al mes.', fuente: LIDER + '/cinepolis' },
   { tarjeta: 'lider-bci', comercio: 'Salcobrand', rubro: 'farmacia', descuento: '20%', dias: [], hasta: '2026-11-30', nota: 'En la primera unidad de productos Mi Salcobrand, con la app de Salcobrand.', fuente: LIDER + '/salcobrand' },
-  { tarjeta: 'lider-bci', comercio: 'Copec', rubro: 'bencina', descuento: '$100 por litro', dias: [2], hasta: '2026-12-31', nota: 'Solo con crédito, pagando con la App Copec.', fuente: LIDER + '/copec' },
+  { tarjeta: 'lider-bci', comercio: 'Copec', rubro: 'bencina', descuento: '$100 por litro', dias: [2], hasta: '2026-11-30', nota: 'Solo con crédito, pagando con la App Copec.', fuente: LIDER + '/copec' },
 ];
 
 export const DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
